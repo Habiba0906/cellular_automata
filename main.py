@@ -8,10 +8,23 @@ WIDTH, HEIGHT = 600, 600
 CELL_SIZE = 30
 BG_COLOR = (0, 0, 0)
 GRID_COLOR = (255, 255, 255)
+ALIVE_COLOR = (255, 255, 255)
 ROWS, COLS = WIDTH // CELL_SIZE, HEIGHT // CELL_SIZE
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Cellular Automata")
+
+
+grid = np.zeros((ROWS, COLS))
+#grid[2][3] = 1
+
+def draw_cells():
+    for row in range(ROWS):
+        for col in range(COLS):
+            if grid[row][col] == 1:
+                x = col * CELL_SIZE
+                y = row * CELL_SIZE
+                pygame.draw.rect(screen, ALIVE_COLOR, (x, y, CELL_SIZE, CELL_SIZE))
 
 
 def draw_grid():
@@ -20,7 +33,6 @@ def draw_grid():
     for y in range(0, HEIGHT, CELL_SIZE):
         pygame.draw.line(screen, GRID_COLOR, (0, y), (WIDTH, y))
 
-grid = np.zeros((ROWS, COLS))
 
 running = True
 while running:
@@ -30,6 +42,7 @@ while running:
 
     screen.fill(BG_COLOR)
     draw_grid()
+    draw_cells()
     pygame.display.flip()
 
 pygame.quit()
