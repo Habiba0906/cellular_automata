@@ -40,6 +40,13 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            mouse_x, mouse_y = pygame.mouse.get_pos()
+            col = mouse_x // CELL_SIZE
+            row = mouse_y // CELL_SIZE
+
+            grid[row][col] = 1 - grid[row][col]
+
     screen.fill(BG_COLOR)
     draw_grid()
     draw_cells()
