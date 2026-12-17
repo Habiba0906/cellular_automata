@@ -16,7 +16,25 @@ pygame.display.set_caption("Cellular Automata")
 
 
 grid = np.zeros((ROWS, COLS))
-#grid[2][3] = 1
+paused = True
+
+def count_n():
+    for a in [-1, 0, 1]:
+        total = 0
+        for b in [-1, 0, 1]:
+            if a == 0 and b == 0:
+                continue
+            r = row + a
+            c = col + b
+
+            if 0 <= r < ROWS and 0 <= c < COLS:
+                total += grid[r][c]
+    return total
+
+
+def update_grid():
+    pass
+
 
 def draw_cells():
     for row in range(ROWS):
